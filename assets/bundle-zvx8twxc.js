@@ -55,7 +55,10 @@ var __IMPORT_META_URL__=(document.currentScript&&document.currentScript.src)||do
   window.__sfHost=function(u){if(!u||u==="raplon://home")return"";try{var x=new URL(u);if(x.protocol==="http:"||x.protocol==="https:")return x.hostname.replace(/^www\./,"")}catch(e){}return u};
   function hashStyle(){var m=(location.hash||"").replace(/^#\/?/,"").split(/[&?]/)[0].toLowerCase();return STY.indexOf(m)>=0?m:""}
   var hs0=hashStyle();if(hs0)st.style=hs0;
-  window.addEventListener("hashchange",function(){var h=hashStyle();if(h&&h!==st.style)window.__chromeUI.set({style:h})});
+  function hsFrom(u){try{var m=(new URL(u,location.href).hash||"").replace(/^#\/?/,"").split(/[&?]/)[0].toLowerCase();return STY.indexOf(m)>=0?m:""}catch(e){return""}}
+  function hsApply(h){if(h&&h!==st.style)window.__chromeUI.set({style:h})}
+  window.addEventListener("hashchange",function(e){hsApply(hsFrom(e.newURL)||hashStyle())},true);
+  window.addEventListener("popstate",function(){hsApply(hashStyle())},true);
   apply();
   if(document.readyState=="loading")document.addEventListener("DOMContentLoaded",apply);
   setTimeout(apply,0);
